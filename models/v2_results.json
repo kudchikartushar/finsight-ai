@@ -1,0 +1,96 @@
+{
+  "results": [
+    {
+      "model": "v1 logistic regression (default 0.5)",
+      "threshold": 0.5,
+      "pr_auc": 0.719,
+      "fraud_caught": 90,
+      "fraud_missed": 8,
+      "false_alarms": 1386,
+      "alerts_that_are_fraud": 0.061
+    },
+    {
+      "model": "v2 gradient boosting (default 0.5)",
+      "threshold": 0.5,
+      "pr_auc": 0.878,
+      "fraud_caught": 76,
+      "fraud_missed": 22,
+      "false_alarms": 3,
+      "alerts_that_are_fraud": 0.962
+    },
+    {
+      "model": "v2 gradient boosting (chosen threshold)",
+      "threshold": 0.29,
+      "pr_auc": 0.878,
+      "fraud_caught": 77,
+      "fraud_missed": 21,
+      "false_alarms": 6,
+      "alerts_that_are_fraud": 0.928
+    }
+  ],
+  "threshold_menu": [
+    {
+      "model": "v2",
+      "threshold": 0.05,
+      "pr_auc": 0.878,
+      "fraud_caught": 85,
+      "fraud_missed": 13,
+      "false_alarms": 12,
+      "alerts_that_are_fraud": 0.876
+    },
+    {
+      "model": "v2",
+      "threshold": 0.1,
+      "pr_auc": 0.878,
+      "fraud_caught": 84,
+      "fraud_missed": 14,
+      "false_alarms": 9,
+      "alerts_that_are_fraud": 0.903
+    },
+    {
+      "model": "v2",
+      "threshold": 0.2,
+      "pr_auc": 0.878,
+      "fraud_caught": 83,
+      "fraud_missed": 15,
+      "false_alarms": 7,
+      "alerts_that_are_fraud": 0.922
+    },
+    {
+      "model": "v2",
+      "threshold": 0.3,
+      "pr_auc": 0.878,
+      "fraud_caught": 77,
+      "fraud_missed": 21,
+      "false_alarms": 6,
+      "alerts_that_are_fraud": 0.928
+    },
+    {
+      "model": "v2",
+      "threshold": 0.5,
+      "pr_auc": 0.878,
+      "fraud_caught": 76,
+      "fraud_missed": 22,
+      "false_alarms": 3,
+      "alerts_that_are_fraud": 0.962
+    },
+    {
+      "model": "v2",
+      "threshold": 0.7,
+      "pr_auc": 0.878,
+      "fraud_caught": 74,
+      "fraud_missed": 24,
+      "false_alarms": 2,
+      "alerts_that_are_fraud": 0.974
+    },
+    {
+      "model": "v2",
+      "threshold": 0.9,
+      "pr_auc": 0.878,
+      "fraud_caught": 68,
+      "fraud_missed": 30,
+      "false_alarms": 0,
+      "alerts_that_are_fraud": 1.0
+    }
+  ]
+}
