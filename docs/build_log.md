@@ -27,3 +27,42 @@
   business decision (cost of a missed fraud vs cost of a declined good customer).
 - Saved: `models/fraud_model_v2.joblib` (model, threshold and feature list together)
   and `models/v2_results.json`.
+
+## 2026-12-14 — Explainer: logistic regression vs gradient boosting
+
+**ELI5**
+- **Logistic regression = one scorecard.** Each clue adds or subtracts fixed points
+  (big amount +3, new merchant +2, home country -1). Total over the line → flag.
+  Each clue always counts the same, whatever else is going on.
+- **Gradient boosting = a team of small rules, each fixing the last one's mistakes.**
+  Rule 1 makes a rough guess; rule 2 studies only what rule 1 got wrong; and so on,
+  500 times. The answer is everyone's votes added up. Small rules can say
+  "if X *and* Y", so the team catches combinations of clues a single scorecard can't.
+
+**Card example:** logistic regression adds "big amount" + "overseas" separately.
+Gradient boosting can learn "a $1 test charge, then a big overseas charge at 3am is
+very risky". Fraud is a *pattern*, which is why v2 beat v1 (PR-AUC 0.719 → 0.878).
+
+**PM trade-offs**
+
+| | Logistic regression (v1) | Gradient boosting (v2) |
+|---|---|---|
+| Accuracy on messy patterns | Lower | Higher |
+| Explainability | Easy ("amount added +3") | Harder; needs tools like SHAP |
+| Data needed | Works with little | Needs more; overfits without regularisation |
+| Cost / speed | Very cheap | Heavier to train and tune, still fast to score |
+| Predictability | High | Can learn odd quirks unless tested carefully |
+| Typical use | Baselines, credit scorecards, regulated decisions | Fraud scoring, ranking, most table data |
+
+**Interview takeaways**
+1. Build the simple baseline first; the complex model has to earn its place.
+2. Choose by the cost of being wrong *and* the need to explain (credit approvals need
+   reasons for customers; real-time fraud blocking favours accuracy plus an explanation layer).
+3. The threshold is a business decision: v2 at 0.29 = 6 false alarms / 21 missed;
+   at 0.05 = 12 false alarms / 13 missed. Missed-fraud cost vs good-customer friction.
+4. Industry pattern: use both. Gradient boosting scores, simple rules and reason codes
+   explain and enforce policy, humans review the grey zone.
+
+*One-liner:* "Logistic regression is a transparent scorecard; gradient boosting is a
+committee of small rules that catches combinations. Start with the scorecard, upgrade
+when the data proves it, and let the business set the threshold."
